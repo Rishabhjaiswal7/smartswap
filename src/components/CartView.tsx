@@ -162,7 +162,7 @@ export function CartView({
                   className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#F4F5F7] flex items-center gap-2 font-semibold text-[#02060C]"
                 >
                   <SlidersHorizontal className="w-4 h-4 text-[#1BA672]" />
-                  Swap Rules (Mode A / B)
+                  Swap Rules (Same / Nearby)
                 </button>
                 <button
                   onClick={() => {
@@ -354,7 +354,7 @@ export function CartView({
               <div className="mb-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E9E9EB] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
                   <label className="text-[11px] font-bold text-[#686B78] block mb-1">
-                    Mode
+                    Restaurant
                   </label>
                   <div className="grid grid-cols-2 rounded-lg bg-[#ECEEF1] p-0.5">
                     <button
@@ -365,7 +365,7 @@ export function CartView({
                           : 'text-[#686B78]'
                       }`}
                     >
-                      Mode A
+                      Same
                     </button>
                     <button
                       onClick={() => onUpdateConfig({ mode: 'mode_b' })}
@@ -375,7 +375,7 @@ export function CartView({
                           : 'text-[#686B78]'
                       }`}
                     >
-                      Mode B
+                      Nearby
                     </button>
                   </div>
                 </div>
