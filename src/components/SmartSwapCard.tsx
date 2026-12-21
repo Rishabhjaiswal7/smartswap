@@ -114,15 +114,18 @@ export function SmartSwapCard({
         </div>
         <div className="flex items-center gap-2.5 shrink-0">
           {showStreakChip && (
-            <span className="text-[12px] font-semibold text-[#FC8019]">
-              +{primary.streakPointsBonus} pts
+            <span
+              className="text-[12px] font-semibold text-[#FC8019]"
+              title="Campus Streak reward points"
+            >
+              +{primary.streakPointsBonus} Streak pts
             </span>
           )}
           <span
             className="text-[12px] font-medium text-[#686B78] px-2 py-0.5 rounded bg-[#F4F5F7]"
-            title="Values are computed from IFCT 2017 / USDA estimates, not restaurant-verified."
+            title="Nutrition values are estimated from IFCT 2017 & USDA data, not restaurant-verified."
           >
-            Est.
+            Est. Nutrition
           </span>
         </div>
       </div>
