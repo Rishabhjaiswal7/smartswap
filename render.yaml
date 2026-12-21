@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: smart-swap-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SWIGGY_MCP_URL
+        value: https://mcp.swiggy.com/food
+      - key: SWIGGY_OAUTH_REDIRECT_URI
+        sync: false
+      - key: FRONTEND_URL
+        sync: false

@@ -1,0 +1,835 @@
+[
+  {
+    "dishKey": "aloo-tikki-burger",
+    "displayName": "Crispy Aloo Tikki Burger",
+    "aliases": ["aloo tikki burger", "crispy veg aloo burger", "classic aloo burger"],
+    "category": "burger",
+    "diet": "veg",
+    "serving": { "size": "1 burger", "grams": 165 },
+    "nutrients": {
+      "calories": { "value": 360, "unit": "kcal", "status": "estimated", "source": "Standard recipe / IFCT 2017 (NIN)" },
+      "protein": { "value": 7, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 46, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 16, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 5.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 7, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 3, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "crispy-paneer-burger",
+    "displayName": "Crispy Paneer Burger",
+    "aliases": ["paneer crispy burger", "fried paneer burger", "classic paneer burger"],
+    "category": "burger",
+    "diet": "veg",
+    "serving": { "size": "1 burger", "grams": 205 },
+    "nutrients": {
+      "calories": { "value": 495, "unit": "kcal", "status": "estimated", "source": "Standard recipe / IFCT 2017 (NIN)" },
+      "protein": { "value": 14, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 44, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 29, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 10.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 8, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 2.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "grilled-paneer-tikka-burger",
+    "displayName": "Grilled Paneer Tikka Burger",
+    "aliases": ["paneer tikka burger", "tandoori paneer burger", "grilled paneer burger"],
+    "category": "burger",
+    "diet": "veg",
+    "serving": { "size": "1 burger", "grams": 210 },
+    "nutrients": {
+      "calories": { "value": 410, "unit": "kcal", "status": "estimated", "source": "Standard recipe / IFCT 2017 (NIN)" },
+      "protein": { "value": 22, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 38, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 18, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 6.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 4.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "crispy-chicken-burger",
+    "displayName": "Crispy Chicken Burger",
+    "aliases": ["fried chicken burger", "zinger chicken burger", "crunchy chicken burger"],
+    "category": "burger",
+    "diet": "non_veg",
+    "serving": { "size": "1 burger", "grams": 210 },
+    "nutrients": {
+      "calories": { "value": 510, "unit": "kcal", "status": "estimated", "source": "USDA FoodData Central" },
+      "protein": { "value": 19, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "carbs": { "value": 45, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fat": { "value": 28, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 8.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 7, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 2, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" }
+    }
+  },
+  {
+    "dishKey": "grilled-chicken-herb-burger",
+    "displayName": "Grilled Herb Chicken Burger",
+    "aliases": ["grilled chicken burger", "chargrilled chicken burger", "peri peri grilled chicken burger"],
+    "category": "burger",
+    "diet": "non_veg",
+    "serving": { "size": "1 burger", "grams": 215 },
+    "nutrients": {
+      "calories": { "value": 405, "unit": "kcal", "status": "estimated", "source": "USDA FoodData Central" },
+      "protein": { "value": 30, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "carbs": { "value": 36, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fat": { "value": 14, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 3.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 4, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" }
+    }
+  },
+  {
+    "dishKey": "veg-cheese-burger",
+    "displayName": "Double Cheese Veg Burger",
+    "aliases": ["cheese veg burger", "cheesy veg burger", "double cheese burger"],
+    "category": "burger",
+    "diet": "veg",
+    "serving": { "size": "1 burger", "grams": 195 },
+    "nutrients": {
+      "calories": { "value": 465, "unit": "kcal", "status": "estimated", "source": "Standard recipe" },
+      "protein": { "value": 11, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 43, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 27, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 11.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 9, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": null, "unit": "g", "status": "unavailable" }
+    }
+  },
+  {
+    "dishKey": "black-bean-quinoa-burger",
+    "displayName": "Spiced Bean & Veg Burger",
+    "aliases": ["rajma veg burger", "mexican bean burger", "protein bean burger"],
+    "category": "burger",
+    "diet": "veg",
+    "serving": { "size": "1 burger", "grams": 200 },
+    "nutrients": {
+      "calories": { "value": 345, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 15, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 44, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 11, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 2.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3.5, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 8, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "aloo-mayo-wrap",
+    "displayName": "Crispy Aloo Mayo Wrap",
+    "aliases": ["aloo mayo wrap", "crispy aloo wrap", "potato mayo roll"],
+    "category": "wrap",
+    "diet": "veg",
+    "serving": { "size": "1 wrap", "grams": 215 },
+    "nutrients": {
+      "calories": { "value": 470, "unit": "kcal", "status": "estimated", "source": "Standard recipe" },
+      "protein": { "value": 8, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 56, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 23, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 6.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 8.5, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 3.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "paneer-tikka-wrap",
+    "displayName": "Whole Wheat Paneer Tikka Wrap",
+    "aliases": ["paneer tikka wrap", "paneer tikka roll", "wheat paneer wrap"],
+    "category": "wrap",
+    "diet": "veg",
+    "serving": { "size": "1 wrap", "grams": 225 },
+    "nutrients": {
+      "calories": { "value": 415, "unit": "kcal", "status": "estimated", "source": "Standard recipe / IFCT 2017 (NIN)" },
+      "protein": { "value": 21, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 42, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 17, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 6, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 6, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "double-egg-kathi-roll",
+    "displayName": "Double Egg Kathi Roll",
+    "aliases": ["egg kathi roll", "double egg roll", "anda roll"],
+    "category": "roll",
+    "diet": "egg",
+    "serving": { "size": "1 roll", "grams": 210 },
+    "nutrients": {
+      "calories": { "value": 430, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 17, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 40, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 22, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 6.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": null, "unit": "g", "status": "unavailable" }
+    }
+  },
+  {
+    "dishKey": "chicken-malai-roll",
+    "displayName": "Creamy Chicken Malai Roll",
+    "aliases": ["chicken malai roll", "malai chicken wrap", "creamy chicken roll"],
+    "category": "roll",
+    "diet": "non_veg",
+    "serving": { "size": "1 roll", "grams": 235 },
+    "nutrients": {
+      "calories": { "value": 520, "unit": "kcal", "status": "estimated", "source": "Standard recipe" },
+      "protein": { "value": 21, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 44, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 29, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 10, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4.5, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 2.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "chicken-tikka-wrap",
+    "displayName": "Tandoori Chicken Tikka Wrap",
+    "aliases": ["chicken tikka wrap", "chicken tikka roll", "tandoori chicken wrap"],
+    "category": "wrap",
+    "diet": "non_veg",
+    "serving": { "size": "1 wrap", "grams": 230 },
+    "nutrients": {
+      "calories": { "value": 420, "unit": "kcal", "status": "estimated", "source": "USDA FoodData Central" },
+      "protein": { "value": 31, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 38, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 15, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 4, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "soya-chaap-kathi-roll",
+    "displayName": "Tandoori Soya Chaap Roll",
+    "aliases": ["soya chaap roll", "tandoori chaap wrap", "masala soya roll"],
+    "category": "roll",
+    "diet": "veg",
+    "serving": { "size": "1 roll", "grams": 230 },
+    "nutrients": {
+      "calories": { "value": 395, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 24, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 43, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 13, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 3, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3.5, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 6.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "falafel-hummus-wrap",
+    "displayName": "Baked Falafel & Hummus Wrap",
+    "aliases": ["falafel hummus wrap", "falafel wrap", "mediterranean chickpea wrap"],
+    "category": "wrap",
+    "diet": "veg",
+    "serving": { "size": "1 wrap", "grams": 230 },
+    "nutrients": {
+      "calories": { "value": 390, "unit": "kcal", "status": "estimated", "source": "USDA FoodData Central" },
+      "protein": { "value": 14, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "carbs": { "value": 49, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fat": { "value": 15, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "saturatedFat": { "value": 2.5, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "sugar": { "value": 3, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 9, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" }
+    }
+  },
+  {
+    "dishKey": "veg-dum-biryani",
+    "displayName": "Hyderabadi Veg Dum Biryani",
+    "aliases": ["veg dum biryani", "hyderabadi veg biryani", "subz dum biryani"],
+    "category": "biryani",
+    "diet": "veg",
+    "serving": { "size": "1 bowl", "grams": 340 },
+    "nutrients": {
+      "calories": { "value": 540, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 11, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 78, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 20, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 7.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "paneer-tikka-biryani",
+    "displayName": "Grilled Paneer Tikka Biryani",
+    "aliases": ["paneer tikka biryani", "paneer dum biryani", "roasted paneer biryani"],
+    "category": "biryani",
+    "diet": "veg",
+    "serving": { "size": "1 bowl", "grams": 350 },
+    "nutrients": {
+      "calories": { "value": 525, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 23, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 64, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 19, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 6.5, "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 5.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "chicken-dum-biryani",
+    "displayName": "Hyderabadi Chicken Dum Biryani",
+    "aliases": ["chicken dum biryani", "hyderabadi chicken biryani", "kacchi chicken biryani"],
+    "category": "biryani",
+    "diet": "non_veg",
+    "serving": { "size": "1 bowl", "grams": 360 },
+    "nutrients": {
+      "calories": { "value": 610, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 27, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 72, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 23, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 7, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 3.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "chicken-tikka-brown-rice-bowl",
+    "displayName": "Chicken Tikka Brown Rice Bowl",
+    "aliases": ["chicken tikka rice bowl", "grilled chicken brown rice bowl", "protein chicken bowl"],
+    "category": "rice_bowl",
+    "diet": "non_veg",
+    "serving": { "size": "1 bowl", "grams": 350 },
+    "nutrients": {
+      "calories": { "value": 470, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN) / USDA" },
+      "protein": { "value": 36, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 52, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 12, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 2.8, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 7, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "rajma-chawal-bowl",
+    "displayName": "Homestyle Rajma Chawal Bowl",
+    "aliases": ["rajma chawal", "rajma rice bowl", "punjabi rajma chawal"],
+    "category": "rice_bowl",
+    "diet": "veg",
+    "serving": { "size": "1 bowl", "grams": 350 },
+    "nutrients": {
+      "calories": { "value": 465, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 15, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 74, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 11, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 3.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 9.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "chole-chawal-bowl",
+    "displayName": "Amritsari Chole Chawal Bowl",
+    "aliases": ["chole chawal", "chole rice bowl", "chana masala rice"],
+    "category": "rice_bowl",
+    "diet": "veg",
+    "serving": { "size": "1 bowl", "grams": 350 },
+    "nutrients": {
+      "calories": { "value": 490, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 16, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 71, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 15, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 4.2, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 10, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "veg-fried-rice",
+    "displayName": "Street-Style Veg Fried Rice",
+    "aliases": ["veg fried rice", "classic veg fried rice", "chinese veg fried rice"],
+    "category": "rice_bowl",
+    "diet": "veg",
+    "serving": { "size": "1 bowl", "grams": 330 },
+    "nutrients": {
+      "calories": { "value": 520, "unit": "kcal", "status": "estimated", "source": "Standard recipe" },
+      "protein": { "value": 9, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 76, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 20, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 4.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 3.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "paneer-bhurji-rice-bowl",
+    "displayName": "Paneer Bhurji Millet Rice Bowl",
+    "aliases": ["paneer bhurji rice bowl", "paneer millet bowl", "high protein paneer bowl"],
+    "category": "rice_bowl",
+    "diet": "veg",
+    "serving": { "size": "1 bowl", "grams": 340 },
+    "nutrients": {
+      "calories": { "value": 455, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 25, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 48, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 18, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 6.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 7.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "soya-chunks-biryani",
+    "displayName": "Hyderabadi Soya Chunks Biryani",
+    "aliases": ["soya biryani", "soya chunks biryani", "protein soya biryani"],
+    "category": "biryani",
+    "diet": "veg",
+    "serving": { "size": "1 bowl", "grams": 350 },
+    "nutrients": {
+      "calories": { "value": 460, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 26, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 60, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 12, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 2.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 8, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "dal-makhani-naan",
+    "displayName": "Dal Makhani with Butter Naan",
+    "aliases": ["dal makhani butter naan", "dal makhani combo", "dal makhani with naan"],
+    "category": "curry_combo",
+    "diet": "veg",
+    "serving": { "size": "1 combo", "grams": 360 },
+    "nutrients": {
+      "calories": { "value": 620, "unit": "kcal", "status": "estimated", "source": "Standard recipe / IFCT 2017 (NIN)" },
+      "protein": { "value": 16, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 69, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 31, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 14, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 6, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 7, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "dal-tadka-tandoori-roti",
+    "displayName": "Dal Tadka with 2 Tandoori Roti",
+    "aliases": ["dal tadka roti", "dal tadka tandoori roti", "yellow dal roti combo"],
+    "category": "roti_dal",
+    "diet": "veg",
+    "serving": { "size": "1 combo", "grams": 350 },
+    "nutrients": {
+      "calories": { "value": 440, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 18, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 62, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 12, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 3.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 10.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "shahi-paneer-naan",
+    "displayName": "Shahi Paneer with Butter Naan",
+    "aliases": ["shahi paneer naan", "paneer butter masala naan", "shahi paneer combo"],
+    "category": "paneer_dish",
+    "diet": "veg",
+    "serving": { "size": "1 combo", "grams": 360 },
+    "nutrients": {
+      "calories": { "value": 650, "unit": "kcal", "status": "estimated", "source": "Standard recipe" },
+      "protein": { "value": 19, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 61, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 36, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 15.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 9.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 4, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "kadai-paneer-wheat-roti",
+    "displayName": "Kadai Paneer with 2 Wheat Roti",
+    "aliases": ["kadai paneer roti", "kadai paneer wheat roti", "kadhai paneer combo"],
+    "category": "paneer_dish",
+    "diet": "veg",
+    "serving": { "size": "1 combo", "grams": 355 },
+    "nutrients": {
+      "calories": { "value": 475, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 25, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 48, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 20, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 7.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 7.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "palak-paneer-roti",
+    "displayName": "Palak Paneer with 2 Multigrain Roti",
+    "aliases": ["palak paneer roti", "palak paneer multigrain roti", "palak paneer combo"],
+    "category": "paneer_dish",
+    "diet": "veg",
+    "serving": { "size": "1 combo", "grams": 355 },
+    "nutrients": {
+      "calories": { "value": 445, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 24, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 44, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 18, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 6.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 9, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "butter-chicken-naan",
+    "displayName": "Butter Chicken with Butter Naan",
+    "aliases": ["butter chicken naan", "murgh makhani naan", "butter chicken combo"],
+    "category": "curry_combo",
+    "diet": "non_veg",
+    "serving": { "size": "1 combo", "grams": 365 },
+    "nutrients": {
+      "calories": { "value": 680, "unit": "kcal", "status": "estimated", "source": "Standard recipe" },
+      "protein": { "value": 28, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 58, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 37, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 16, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 9.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "fibre": { "value": 3, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "tandoori-chicken-tikka-roti",
+    "displayName": "Chicken Tikka Masala with 2 Wheat Roti",
+    "aliases": ["chicken tikka roti", "chicken tikka masala roti", "grilled chicken roti combo"],
+    "category": "curry_combo",
+    "diet": "non_veg",
+    "serving": { "size": "1 combo", "grams": 360 },
+    "nutrients": {
+      "calories": { "value": 495, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 36, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 46, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 17, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 6.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "cheese-burst-margherita",
+    "displayName": "Cheese Burst Margherita Pizza",
+    "aliases": ["cheese burst margherita", "double cheese margherita", "cheese burst pizza"],
+    "category": "pizza",
+    "diet": "veg",
+    "serving": { "size": "1 personal pizza (7\")", "grams": 260 },
+    "nutrients": {
+      "calories": { "value": 690, "unit": "kcal", "status": "estimated", "source": "Standard recipe / USDA" },
+      "protein": { "value": 21, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "carbs": { "value": 74, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fat": { "value": 34, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 16, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 8, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 3, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" }
+    }
+  },
+  {
+    "dishKey": "thin-crust-paneer-veggie-pizza",
+    "displayName": "Thin Crust Paneer & Veggie Pizza",
+    "aliases": ["thin crust paneer pizza", "paneer veggie thin crust", "whole wheat paneer pizza"],
+    "category": "pizza",
+    "diet": "veg",
+    "serving": { "size": "1 personal pizza (7\")", "grams": 245 },
+    "nutrients": {
+      "calories": { "value": 495, "unit": "kcal", "status": "estimated", "source": "Standard recipe / USDA" },
+      "protein": { "value": 28, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 54, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fat": { "value": 18, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 7.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4.5, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 6.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "thin-crust-chicken-tikka-pizza",
+    "displayName": "Thin Crust Smoked Chicken Pizza",
+    "aliases": ["thin crust chicken pizza", "smoked chicken tikka pizza", "wheat chicken pizza"],
+    "category": "pizza",
+    "diet": "non_veg",
+    "serving": { "size": "1 personal pizza (7\")", "grams": 250 },
+    "nutrients": {
+      "calories": { "value": 510, "unit": "kcal", "status": "estimated", "source": "USDA FoodData Central" },
+      "protein": { "value": 34, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "carbs": { "value": 52, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fat": { "value": 17, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 6.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 5.5, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" }
+    }
+  },
+  {
+    "dishKey": "french-fries-salted",
+    "displayName": "Salted French Fries",
+    "aliases": ["french fries", "classic salted fries", "crispy fries"],
+    "category": "snack",
+    "diet": "veg",
+    "serving": { "size": "1 medium pack", "grams": 140 },
+    "nutrients": {
+      "calories": { "value": 430, "unit": "kcal", "status": "estimated", "source": "USDA FoodData Central" },
+      "protein": { "value": 4.5, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "carbs": { "value": 55, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fat": { "value": 21, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "saturatedFat": { "value": 6.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 1, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 4, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" }
+    }
+  },
+  {
+    "dishKey": "baked-masala-sweet-corn",
+    "displayName": "Roasted Masala Sweet Corn & Chana Cup",
+    "aliases": ["masala sweet corn", "corn chana cup", "roasted corn cup"],
+    "category": "snack",
+    "diet": "veg",
+    "serving": { "size": "1 cup", "grams": 150 },
+    "nutrients": {
+      "calories": { "value": 220, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 10.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 36, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 4.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 1.2, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 7.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "fried-veg-momos",
+    "displayName": "Crispy Fried Veg Momos",
+    "aliases": ["fried veg momos", "crispy momos", "deep fried momos"],
+    "category": "snack",
+    "diet": "veg",
+    "serving": { "size": "6 pcs", "grams": 180 },
+    "nutrients": {
+      "calories": { "value": 410, "unit": "kcal", "status": "estimated", "source": "Standard recipe" },
+      "protein": { "value": 8, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 52, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 19, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 5.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "fibre": { "value": 3, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "steamed-paneer-wheat-momos",
+    "displayName": "Steamed Wheat Paneer Momos",
+    "aliases": ["steamed paneer momos", "wheat paneer momos", "attapaneer momos"],
+    "category": "snack",
+    "diet": "veg",
+    "serving": { "size": "6 pcs", "grams": 180 },
+    "nutrients": {
+      "calories": { "value": 295, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 15, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 39, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 9, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 3.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 2, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "fibre": { "value": 5.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "steamed-chicken-wheat-momos",
+    "displayName": "Steamed Wheat Chicken Momos",
+    "aliases": ["steamed chicken momos", "wheat chicken momos", "tandoori steamed momos"],
+    "category": "snack",
+    "diet": "non_veg",
+    "serving": { "size": "6 pcs", "grams": 185 },
+    "nutrients": {
+      "calories": { "value": 280, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 19, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 35, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 7, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 1.8, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 2, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "fibre": { "value": 5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "classic-cold-coffee",
+    "displayName": "Classic Cold Coffee with Ice Cream",
+    "aliases": ["cold coffee", "classic cold coffee", "thick cold coffee"],
+    "category": "beverage",
+    "diet": "veg",
+    "serving": { "size": "1 bottle (300ml)", "grams": 300 },
+    "nutrients": {
+      "calories": { "value": 310, "unit": "kcal", "status": "estimated", "source": "Standard recipe" },
+      "protein": { "value": 7, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 42, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "fat": { "value": 12, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 7, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 34, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "fibre": { "value": null, "unit": "g", "status": "unavailable" }
+    }
+  },
+  {
+    "dishKey": "iced-cold-brew-protein",
+    "displayName": "Unsweetened Cold Coffee (Low Sugar)",
+    "aliases": ["low sugar cold coffee", "iced milk coffee", "lightly sweetened cold coffee"],
+    "category": "beverage",
+    "diet": "veg",
+    "serving": { "size": "1 bottle (300ml)", "grams": 300 },
+    "nutrients": {
+      "calories": { "value": 160, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 12, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 16, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "saturatedFat": { "value": 2.8, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "sugar": { "value": 12, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": null, "unit": "g", "status": "unavailable" }
+    }
+  },
+  {
+    "dishKey": "masala-chaas",
+    "displayName": "Spiced Masala Chaas",
+    "aliases": ["masala chaas", "buttermilk", "mint chaas"],
+    "category": "beverage",
+    "diet": "veg",
+    "serving": { "size": "1 bottle (300ml)", "grams": 300 },
+    "nutrients": {
+      "calories": { "value": 85, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 5.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 8, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 3, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "saturatedFat": { "value": 1.8, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "sugar": { "value": 6, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": null, "unit": "g", "status": "unavailable" }
+    }
+  },
+  {
+    "dishKey": "sweet-mango-lassi",
+    "displayName": "Rich Sweet Mango Lassi",
+    "aliases": ["mango lassi", "sweet lassi", "punjabi sweet lassi"],
+    "category": "beverage",
+    "diet": "veg",
+    "serving": { "size": "1 bottle (300ml)", "grams": 300 },
+    "nutrients": {
+      "calories": { "value": 295, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 7, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 46, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 9, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 5.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 38, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "fibre": { "value": 1, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "paneer-pulao",
+    "displayName": "Tawa Paneer Pulao",
+    "aliases": ["paneer pulao", "tawa paneer pulao", "masala paneer pulao"],
+    "category": "rice_bowl",
+    "diet": "veg",
+    "serving": { "size": "1 bowl", "grams": 340 },
+    "nutrients": {
+      "calories": { "value": 485, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 18, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 60, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 19, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 6.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 4.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "egg-fried-rice",
+    "displayName": "Double Egg Fried Rice",
+    "aliases": ["egg fried rice", "double egg fried rice", "wok egg rice"],
+    "category": "rice_bowl",
+    "diet": "egg",
+    "serving": { "size": "1 bowl", "grams": 340 },
+    "nutrients": {
+      "calories": { "value": 510, "unit": "kcal", "status": "estimated", "source": "USDA FoodData Central" },
+      "protein": { "value": 16, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 66, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 20, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 3, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "chole-bhature-plate",
+    "displayName": "Chole Bhature (2 pcs)",
+    "aliases": ["chole bhature", "delhi chole bhature", "punjabi chole bhature"],
+    "category": "curry_combo",
+    "diet": "veg",
+    "serving": { "size": "1 plate", "grams": 360 },
+    "nutrients": {
+      "calories": { "value": 695, "unit": "kcal", "status": "estimated", "source": "Standard recipe / IFCT 2017 (NIN)" },
+      "protein": { "value": 15, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 78, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 36, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 11.5, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 6, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 8, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "chole-wheat-kulcha",
+    "displayName": "Chole with 2 Tandoori Wheat Kulcha",
+    "aliases": ["chole wheat kulcha", "amritsari chole kulcha", "chole tandoori kulcha"],
+    "category": "roti_dal",
+    "diet": "veg",
+    "serving": { "size": "1 plate", "grams": 355 },
+    "nutrients": {
+      "calories": { "value": 495, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 17, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 70, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 15, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 4.2, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 4.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 10.5, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "pepperoni-style-chicken-pizza",
+    "displayName": "Double Cheese Chicken Pizza",
+    "aliases": ["loaded chicken pizza", "double cheese chicken pizza", "cheese burst chicken pizza"],
+    "category": "pizza",
+    "diet": "non_veg",
+    "serving": { "size": "1 personal pizza (7\")", "grams": 270 },
+    "nutrients": {
+      "calories": { "value": 710, "unit": "kcal", "status": "estimated", "source": "USDA FoodData Central" },
+      "protein": { "value": 27, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "carbs": { "value": 68, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fat": { "value": 36, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 15, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 7, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 3, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" }
+    }
+  },
+  {
+    "dishKey": "paneer-tikka-salad-roll",
+    "displayName": "High-Protein Paneer & Sprouts Wrap",
+    "aliases": ["paneer sprouts wrap", "high protein paneer wrap", "sprouts paneer roll"],
+    "category": "wrap",
+    "diet": "veg",
+    "serving": { "size": "1 wrap", "grams": 230 },
+    "nutrients": {
+      "calories": { "value": 385, "unit": "kcal", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "protein": { "value": 24, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "carbs": { "value": 38, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fat": { "value": 14, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 4.8, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" },
+      "fibre": { "value": 8, "unit": "g", "status": "estimated", "source": "IFCT 2017 (NIN)" }
+    }
+  },
+  {
+    "dishKey": "peri-peri-chicken-bowl",
+    "displayName": "Peri-Peri Grilled Chicken Bowl",
+    "aliases": ["peri peri chicken bowl", "spicy grilled chicken bowl", "peri chicken rice bowl"],
+    "category": "rice_bowl",
+    "diet": "non_veg",
+    "serving": { "size": "1 bowl", "grams": 345 },
+    "nutrients": {
+      "calories": { "value": 465, "unit": "kcal", "status": "estimated", "source": "USDA FoodData Central" },
+      "protein": { "value": 37, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "carbs": { "value": 49, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fat": { "value": 13, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "saturatedFat": { "value": 3, "unit": "g", "status": "estimated", "source": "Standard recipe" },
+      "sugar": { "value": 3.5, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" },
+      "fibre": { "value": 6, "unit": "g", "status": "estimated", "source": "USDA FoodData Central" }
+    }
+  }
+]
