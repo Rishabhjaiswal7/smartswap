@@ -2,7 +2,32 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getFoodProvider } from '@/lib/providers/factory';
 import { attachSessionCookie, readSession } from '@/lib/server/api-session';
 import { evaluateCartSwaps } from '@/lib/swap-engine';
-import type { DietPreference, SwapMode, UserGoal } from '@/lib/types';
+import type { DietPreference, MenuItem, Restaurant, SwapMode, UserGoal } from '@/lib/types';
+
+function pickSearchKeyword(itemName: string): string {
+  const lower = itemName.toLowerCase();
+  for (const kw of [
+    'biryani',
+    'burger',
+    'wrap',
+    'roll',
+    'pizza',
+    'momo',
+    'fries',
+    'paneer',
+    'chicken',
+    'dal',
+    'chole',
+    'rajma',
+    'rice',
+    'coffee',
+    'lassi',
+  ]) {
+    if (lower.includes(kw)) return kw;
+  }
+  const firstWord = lower.replace(/[^a-z\s]/g, '').trim().split(/\s+/)[0];
+  return firstWord && firstWord.length >= 3 ? firstWord : 'paneer';
+}
 
 export async function GET(req: NextRequest) {
   const { session } = await readSession();
@@ -35,17 +60,40 @@ export async function GET(req: NextRequest) {
     }
 
     const loc = { lat: 28.6815, lng: 77.2065, addressId: session.selectedAddressId };
-    const restaurants = await provider.searchRestaurants('', loc);
+    const keyword =
+      provider.mode === 'mock'
+        ? ''
+        : pickSearchKeyword(cart.items[0].name);
 
-    const candidates =
-      effectiveConfig.mode === 'mode_a'
-        ? await provider.getMenu(cart.restaurantId)
-        : await provider.searchMenu(
-            '',
+    const restaurants: Restaurant[] = await provider
+      .searchRestaurants(keyword, loc)
+      .catch(() => []);
+
+    let candidates: MenuItem[] = [];
+    if (effectiveConfig.mode === 'mode_a') {
+      candidates = await provider.getMenu(cart.restaurantId);
+    } else {
+      // Mode B: fetch both dish-matched nearby options AND same-restaurant options
+      // so Mode B always evaluates both same & cross-restaurant candidates cleanly.
+      const [nearby, sameRest] = await Promise.all([
+        provider
+          .searchMenu(
+            keyword,
             loc,
             undefined,
             effectiveConfig.diet === 'veg' ? true : undefined
-          );
+          )
+          .catch(() => [] as MenuItem[]),
+        provider.getMenu(cart.restaurantId).catch(() => [] as MenuItem[]),
+      ]);
+      const seen = new Set<string>();
+      for (const item of [...nearby, ...sameRest]) {
+        const k = `${item.restaurant_id}:${item.menu_item_id || item.name}`;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        candidates.push(item);
+      }
+    }
 
     const result = evaluateCartSwaps(cart, restaurants, candidates, effectiveConfig);
     const res = NextResponse.json(result);

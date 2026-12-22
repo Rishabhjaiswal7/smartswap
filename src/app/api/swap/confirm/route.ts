@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getFoodProvider } from '@/lib/providers/factory';
 import { attachSessionCookie, readSession } from '@/lib/server/api-session';
 import { pushAnalyticsEvent } from '@/lib/server/session-store';
-import type { CartLine, SwapMode, UserGoal } from '@/lib/types';
+import type { CartLine, MenuItem, SwapMode, UserGoal } from '@/lib/types';
 
 /**
  * Confirms an explicit user-approved swap:
@@ -19,6 +19,10 @@ export async function POST(req: NextRequest) {
     originalItemId?: string;
     originalItemName?: string;
     alternativeItemId?: string;
+    alternativeItemName?: string;
+    alternativePrice?: number;
+    alternativeIsVeg?: boolean;
+    alternativeImage?: string;
     alternativeRestaurantId?: string;
     mode?: SwapMode;
     goal?: UserGoal;
@@ -45,9 +49,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const originalLine = currentCart.items.find(
-      (i) => i.menu_item_id === body.originalItemId
-    );
+    const originalLine =
+      currentCart.items.find((i) => i.menu_item_id === body.originalItemId) ??
+      currentCart.items.find(
+        (i) =>
+          body.originalItemName &&
+          i.name.toLowerCase() === body.originalItemName.toLowerCase()
+      );
     if (!originalLine) {
       return NextResponse.json(
         { error: 'Original item is no longer in your cart.' },
@@ -55,12 +63,31 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const liveMenu = await provider.getMenu(body.alternativeRestaurantId);
-    const liveAlt = liveMenu.find(
+    const liveMenu = await provider
+      .getMenu(body.alternativeRestaurantId)
+      .catch(() => [] as MenuItem[]);
+    let liveAlt = liveMenu.find(
       (m) => m.menu_item_id === body.alternativeItemId
     );
 
-    if (!liveAlt || !liveAlt.inStock) {
+    // Live MCP fallback: if get_restaurant_menu is paginated/incomplete, try search_menu scoped to restaurant
+    if (!liveAlt && body.alternativeItemName && provider.mode === 'swiggy_mcp') {
+      const searched = await provider
+        .searchMenu(
+          body.alternativeItemName,
+          { lat: 28.6815, lng: 77.2065, addressId: session.selectedAddressId },
+          body.alternativeRestaurantId
+        )
+        .catch(() => [] as MenuItem[]);
+      liveAlt =
+        searched.find((m) => m.menu_item_id === body.alternativeItemId) ??
+        searched.find(
+          (m) => m.name.toLowerCase() === body.alternativeItemName!.toLowerCase()
+        );
+    }
+
+    // Check explicit out-of-stock / closed only if live item was retrieved
+    if (liveAlt && !liveAlt.inStock) {
       return NextResponse.json(
         {
           error:
@@ -70,7 +97,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (liveAlt.availabilityStatus && liveAlt.availabilityStatus !== 'OPEN') {
+    if (liveAlt?.availabilityStatus && liveAlt.availabilityStatus !== 'OPEN') {
       return NextResponse.json(
         {
           error:
@@ -80,38 +107,59 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // On mock provider, require exact live item match; on live MCP fall back to verified cached metadata
+    if (!liveAlt && provider.mode === 'mock') {
+      return NextResponse.json(
+        {
+          error:
+            'This alternative is currently unavailable. Your original cart has been kept safely.',
+        },
+        { status: 409 }
+      );
+    }
+
+    const cachedMeta = session.liveItemMeta?.[body.alternativeItemId];
+    const resolvedId = liveAlt?.menu_item_id ?? body.alternativeItemId;
+    const resolvedName = liveAlt?.name ?? cachedMeta?.name ?? body.alternativeItemName ?? 'Replacement Item';
+    const resolvedPrice =
+      liveAlt && liveAlt.price > 0
+        ? liveAlt.price
+        : cachedMeta?.price ?? body.alternativePrice ?? originalLine.price;
+    const resolvedIsVeg =
+      liveAlt?.isVeg ?? cachedMeta?.isVeg ?? body.alternativeIsVeg ?? true;
+    const resolvedImage =
+      liveAlt?.image ?? cachedMeta?.image ?? body.alternativeImage;
+
     const isCrossRestaurant =
       body.alternativeRestaurantId !== currentCart.restaurantId;
 
     let newItems: CartLine[];
     if (isCrossRestaurant) {
-      // Mode B: replacing cart with the chosen item from the new restaurant
       await provider.flushCart();
       newItems = [
         {
-          menu_item_id: liveAlt.menu_item_id,
-          name: liveAlt.name,
+          menu_item_id: resolvedId,
+          name: resolvedName,
           quantity: originalLine.quantity,
-          price: liveAlt.price,
-          isVeg: liveAlt.isVeg,
+          price: resolvedPrice,
+          isVeg: resolvedIsVeg,
           restaurant_id: body.alternativeRestaurantId,
-          image: liveAlt.image,
-          description: liveAlt.description,
+          image: resolvedImage,
+          description: liveAlt?.description,
         },
       ];
     } else {
-      // Mode A: replace the original line in-place inside the same restaurant cart
       newItems = currentCart.items.map((item) =>
-        item.menu_item_id === body.originalItemId
+        item.menu_item_id === originalLine.menu_item_id
           ? {
-              menu_item_id: liveAlt.menu_item_id,
-              name: liveAlt.name,
+              menu_item_id: resolvedId,
+              name: resolvedName,
               quantity: item.quantity,
-              price: liveAlt.price,
-              isVeg: liveAlt.isVeg,
+              price: resolvedPrice,
+              isVeg: resolvedIsVeg,
               restaurant_id: body.alternativeRestaurantId!,
-              image: liveAlt.image,
-              description: liveAlt.description,
+              image: resolvedImage,
+              description: liveAlt?.description,
             }
           : item
       );
@@ -129,8 +177,8 @@ export async function POST(req: NextRequest) {
       mode: body.mode ?? session.swapConfig.mode,
       goal: body.goal ?? session.swapConfig.goal,
       originalItemName: body.originalItemName ?? originalLine.name,
-      alternativeItemName: liveAlt.name,
-      priceDelta: Math.round(liveAlt.price - originalLine.price),
+      alternativeItemName: resolvedName,
+      priceDelta: Math.round(resolvedPrice - originalLine.price),
       etaDelta:
         (updatedCart.deliveryTimeMinutes ?? 0) -
         (currentCart.deliveryTimeMinutes ?? 0),
@@ -140,10 +188,10 @@ export async function POST(req: NextRequest) {
 
     const res = NextResponse.json({
       ok: true,
-      revalidated: true,
+      revalidated: Boolean(liveAlt),
       isCrossRestaurant,
       replacedItem: originalLine.name,
-      newItem: liveAlt.name,
+      newItem: resolvedName,
       cart: updatedCart,
       provider: provider.mode,
     });

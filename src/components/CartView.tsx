@@ -321,12 +321,12 @@ export function CartView({
           )}
         </section>
 
-        {/* CARD 2: COMPLETE YOUR MEAL — OUR SMART SWAP FEATURE */}
+        {/* CARD 2: SMART SWAP */}
         {config.variant === 'treatment' && (
           <section className="bg-white rounded-2xl shadow-[0_1px_4px_rgba(0,0,0,0.04)] px-4 py-4">
             <div className="flex items-center justify-between mb-3">
               <span className="text-[12px] font-bold uppercase tracking-wider text-[#686B78]">
-                Complete your meal
+                Smart Swap
               </span>
               <div className="flex items-center gap-2">
                 {loadingRecs && (

@@ -32,14 +32,19 @@ function isDietCompatible(
   candidateNut: NutritionRecord,
   dietPref: DietPreference
 ): boolean {
-  // User's stated diet filter (hard constraint)
+  // User explicitly asked for veg only (hard constraint)
   if (dietPref === 'veg' && (!candidateItem.isVeg || candidateNut.diet !== 'veg')) {
     return false;
   }
-  // Never suggest non-veg/egg for a veg original item (Section 10.2 rule 4: veg stays veg)
-  if ((originalItem.isVeg || originalNut.diet === 'veg') && (!candidateItem.isVeg || candidateNut.diet !== 'veg')) {
+  // If user selected 'any' ("Match item"), veg stays veg (never surprise a veg order with non-veg)
+  if (
+    dietPref === 'any' &&
+    (originalItem.isVeg || originalNut.diet === 'veg') &&
+    (!candidateItem.isVeg || candidateNut.diet !== 'veg')
+  ) {
     return false;
   }
+  // When user explicitly selects 'non_veg', allow non-veg/egg alternatives too
   return true;
 }
 
@@ -436,12 +441,31 @@ export function evaluateCartSwaps(
         continue;
       }
 
-      const candRest = restaurantMap.get(candidate.restaurant_id);
       const isCrossRestaurant = candidate.restaurant_id !== cartLine.restaurant_id;
 
       // Mode A strictly excludes cross-restaurant options
       if (config.mode === 'mode_a' && isCrossRestaurant) {
         continue;
+      }
+
+      // On live MCP, search_menu may return items whose restaurant wasn't in search_restaurants.
+      // Synthesize a minimal Restaurant object from candidate metadata when available.
+      let candRest = restaurantMap.get(candidate.restaurant_id);
+      if (!candRest && candidate.restaurant_id && (candidate.availabilityStatus ?? 'OPEN') === 'OPEN') {
+        candRest = {
+          id: candidate.restaurant_id,
+          name: candidate.restaurant_name || (isCrossRestaurant ? 'Nearby Restaurant' : cart.restaurantName || 'Restaurant'),
+          cuisines: [candidate.category || 'Food'],
+          avgRating: candidate.restaurant_rating ?? 4.2,
+          deliveryTimeMinutes: candidate.deliveryTimeMinutes ?? origEta,
+          distanceKm: 2.0,
+          costForTwo: 0,
+          area: cart.restaurantArea || 'Nearby',
+          availabilityStatus: 'OPEN',
+          veg: candidate.isVeg,
+          deliveryCharge: candidate.deliveryCharge ?? origDeliveryCharge,
+          image: candidate.image,
+        };
       }
 
       const reasons: string[] = [];
@@ -486,24 +510,25 @@ export function evaluateCartSwaps(
         reasons.push('Diet compatibility conflict');
       }
 
-      // 5. Price & ETA tolerances
-      const priceDelta = Math.round(candidate.price - cartLine.price);
-      const priceDeltaPct = cartLine.price > 0 ? Math.abs(priceDelta) / cartLine.price : 0;
+      // 5. Price & ETA tolerances (skip strict price diff if live MCP item has price 0)
+      const hasBothPrices = cartLine.price > 0 && candidate.price > 0;
+      const priceDelta = hasBothPrices ? Math.round(candidate.price - cartLine.price) : 0;
+      const priceDeltaPct = hasBothPrices ? Math.abs(priceDelta) / cartLine.price : 0;
       const candEta = candRest?.deliveryTimeMinutes ?? candidate.deliveryTimeMinutes ?? origEta;
       const etaDelta = candEta - origEta;
       const candDeliveryCharge = candRest?.deliveryCharge ?? origDeliveryCharge;
       const altBill = candidate.price * cartLine.quantity + candDeliveryCharge;
-      const totalBillDelta = Math.round(altBill - origBill);
+      const totalBillDelta = hasBothPrices ? Math.round(altBill - origBill) : 0;
 
       if (config.mode === 'mode_a') {
-        if (priceDeltaPct > config.modeA.maxPricePct + 0.001) {
+        if (hasBothPrices && priceDeltaPct > config.modeA.maxPricePct + 0.001) {
           reasons.push(`Price delta ${(priceDeltaPct * 100).toFixed(0)}% exceeds ±${Math.round(config.modeA.maxPricePct * 100)}%`);
         }
         if (etaDelta > config.modeA.maxEtaDeltaMin) {
           reasons.push(`ETA +${etaDelta} min exceeds +${config.modeA.maxEtaDeltaMin} min`);
         }
       } else {
-        if (Math.abs(priceDelta) > config.modeB.maxPriceAbsInr) {
+        if (hasBothPrices && Math.abs(priceDelta) > config.modeB.maxPriceAbsInr) {
           reasons.push(`Price delta ₹${Math.abs(priceDelta)} exceeds ±₹${config.modeB.maxPriceAbsInr}`);
         }
         if (Math.abs(etaDelta) > config.modeB.maxEtaDeltaMin) {
@@ -512,7 +537,7 @@ export function evaluateCartSwaps(
         if (candRest && candRest.avgRating < config.modeB.minRestaurantRating) {
           reasons.push(`Restaurant rating ${candRest.avgRating} below ${config.modeB.minRestaurantRating}`);
         }
-        if (isCrossRestaurant && Math.abs(totalBillDelta) > config.modeB.maxPriceAbsInr + 10) {
+        if (hasBothPrices && isCrossRestaurant && Math.abs(totalBillDelta) > config.modeB.maxPriceAbsInr + 10) {
           reasons.push(`Total bill delta incl. delivery (₹${totalBillDelta}) exceeds Mode B limit`);
         }
       }

@@ -501,11 +501,17 @@ export function SwiggyApp() {
     const next = { ...config, ...patch };
     setConfig(next);
     setDismissedIds(new Set());
-    await fetch('/api/config', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(patch),
-    });
+    try {
+      await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch),
+      });
+    } finally {
+      if (cart.items.length > 0) {
+        fetchRecommendations(next);
+      }
+    }
   };
 
   const handleCompare = (candidate: SwapCandidate) => {
@@ -539,6 +545,10 @@ export function SwiggyApp() {
           originalItemId: candidate.originalItem.menu_item_id,
           originalItemName: candidate.originalItem.name,
           alternativeItemId: candidate.alternativeItem.menu_item_id,
+          alternativeItemName: candidate.alternativeItem.name,
+          alternativePrice: candidate.alternativeItem.price,
+          alternativeIsVeg: candidate.alternativeItem.isVeg,
+          alternativeImage: candidate.alternativeItem.image,
           alternativeRestaurantId: candidate.restaurant.id,
           mode: config.mode,
           goal: config.goal,

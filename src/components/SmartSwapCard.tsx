@@ -105,10 +105,7 @@ export function SmartSwapCard({
       {/* Minimal single-line header */}
       <div className="px-4 py-2.5 border-b border-[#F1F2F6] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-[14px] font-bold text-[#02060C]">
-            Smart Swap
-          </span>
-          <span className="text-[13px] text-[#686B78] truncate">
+          <span className="text-[14px] font-bold text-[#02060C] truncate">
             {primary.objectiveMet}
           </span>
         </div>
